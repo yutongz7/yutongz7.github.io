@@ -1,19 +1,22 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Delius&display=swap");
 
 :root {
-  --bg: #ffffff; /* clean white background */
-  --header-bg: #ebdebc; /* warm wheat tone */
-  --text: #22223b; /* primary text */
-  --head: #4a4e69; /* headings / accents */
-  --accent: #faedcd; /* soft tan highlight */
-  --muted: #b7a67d; /* secondary text */
-  --panel: #faedcd; /* sidebar or card bg */
-  --border: #ebdebc; /* border tone */
-  --rc-border: #f0e1b9; /* border tone */
-  --brand: #9b8a5e; /* link / active color */
-  --chipBg: #ebdebc;
-  --chipHover: #ebdebc;
-  --award-bg: #bea875; /* award badge bg */
+  /* colours taken from the profile photo */
+  --bg: #ffffff; /* always white */
+  color-scheme: light;
+  --header-bg: #fbe8e0; /* blush sweater */
+  --text: #3d2b23; /* dark hair and wood */
+  --head: #8a452d; /* headings */
+  --accent: #fdf0e6;
+  --muted: #8b7062; /* secondary text */
+  --panel: #fdf0e6;
+  --paper: #fdf4ec;
+  --border: #f1ddd0;
+  --rc-border: #f1ddd0;
+  --brand: #b0502d; /* terracotta: links and icons */
+  --chipBg: #fbe8e0;
+  --chipHover: #f7d9cc;
+  --award-bg: #b0502d;
 }
 
 * {
@@ -30,7 +33,7 @@ body,
 body {
   margin: 0;
   background: var(--bg);
-  font-family: "Ubuntu", sans-serif;
+  font-family: var(--font);
   color: var(--text);
   line-height: 1.6;
 }
@@ -103,60 +106,6 @@ a:hover {
 }
 .brand-text {
   letter-spacing: 0.3px;
-}
-
-.nav-toggle {
-  display: none;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  justify-self: end;
-  padding: 6px;
-  color: var(--text);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.menu-icon {
-  font-size: 22px;
-  color: var(--text);
-}
-
-.nav-toggle:hover {
-  opacity: 0.7;
-  transform: scale(1.05);
-}
-
-.nav-toggle-bar {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: var(--text);
-  margin: 5px 0;
-  border-radius: 2px;
-}
-
-.nav ul {
-  list-style: none;
-  display: flex;
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-}
-.nav a {
-  padding: 8px 10px;
-  border-radius: 8px;
-  display: inline-block;
-}
-.active-link {
-  font-weight: 500;
-  color: var(--text);
-  background: var(--chipBg);
-}
-.inactive-link {
-  color: var(--muted);
-}
-.inactive-link:hover {
-  color: var(--text);
 }
 
 .container {
@@ -311,7 +260,7 @@ a:hover {
   font-size: 1em;
 }
 .rc-authors strong {
-  font-family: "Playwrite DE Grund Guides", cursive;
+  font-family: var(--font);
   color: var(--accent);
   font-weight: 700;
 }
@@ -373,38 +322,6 @@ a:hover {
 }
 .footer-link {
   color: var(--brand);
-}
-
-@media (max-width: 1400px) {
-  .header-inner {
-    grid-template-columns: auto auto;
-    justify-content: space-between;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .nav-toggle {
-    display: inline-flex;
-    justify-self: end;
-  }
-
-  .nav {
-    display: none;
-  }
-  .nav.open {
-    display: block;
-  }
-  .nav ul {
-    margin-top: 8px;
-    background: var(--chipBg);
-    border-radius: 12px;
-    padding: 10px;
-    display: grid;
-    gap: 6px;
-  }
-  .brand-text {
-    display: none;
-  }
 }
 
 @media (max-width: 860px) {
@@ -476,4 +393,231 @@ a:hover {
   .card[aria-label="Visitors map"] {
     padding: 12px;
   }
+}
+
+.visitors-map-hidden {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 300px;
+  overflow: hidden;
+}
+
+.rc-page-subtitle {
+  margin: -8px 0 0;
+  font-size: 0.95rem;
+}
+
+/* One icon style across the site (Phosphor duotone) */
+.icon {
+  vertical-align: -0.15em;
+}
+h2 .icon {
+  font-size: 1.15em;
+  color: var(--brand);
+}
+.rc-chip svg {
+  font-size: 1.15em;
+}
+
+/* Hand-written section headings, matching the updates card */
+h2 {
+  font-family: var(--font);
+  font-size: 1.9rem;
+  color: var(--head);
+}
+
+/* Crayon lines, drawn in src/images/doodle */
+h2::after {
+  content: "";
+  display: block;
+  width: 170px;
+  height: 16px;
+  background: url("./images/doodle/underline.svg") no-repeat 0 0 / 100% 100%;
+}
+.rc-page-title {
+  border-bottom: 0;
+  padding-bottom: 14px;
+  font-family: var(--font);
+  font-size: 2.4rem;
+  background: url("./images/doodle/underline.svg") no-repeat left bottom / 280px 16px;
+}
+.rc-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-bottom: 16px;
+  background: url("./images/doodle/divider.svg") repeat-x left bottom / 320px 16px;
+}
+
+/* Sidebar icons: same set, size and colour */
+.sidebar .info svg {
+  font-size: 1.3rem;
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+/* One font for the whole site: change --font to switch it */
+:root {
+  --font: "Delius", cursive;
+}
+body,
+button,
+input {
+  font-family: var(--font);
+}
+
+/* Sidebar rows: the same gap between every line */
+.info-list li {
+  display: flex;
+}
+.link-list {
+  margin-top: 8px;
+}
+
+/* Photo framed with the same hand-drawn outline as the rest */
+.profile-pic,
+.mini-profile-pic {
+  border: 2px solid var(--brand);
+  border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  box-shadow: 6px 6px 0 var(--header-bg);
+}
+.header {
+  border-bottom: 0;
+  box-shadow: none;
+}
+.footer {
+  border-top: 0;
+  background: url("./images/doodle/divider.svg") repeat-x left top / 320px 16px;
+}
+
+/* ---- Doodle theme ---- */
+.profile-frame {
+  position: relative;
+  margin: 8px 8px 18px;
+}
+.profile-frame .profile-pic {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.profile-frame::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  background: url("./images/doodle/ring.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.profile-frame::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: -20px;
+  width: 52px;
+  height: 52px;
+  background: url("./images/doodle/spark.svg") center / contain no-repeat;
+}
+/* buttons as hand-drawn outlines */
+.rc-chip {
+  background: #ffffff;
+  border: 2px solid var(--head);
+  border-radius: 16px 11px 18px 12px / 12px 18px 11px 16px;
+}
+.rc-chip:hover {
+  background: var(--chipHover);
+}
+
+/* Header: just the two links; a highlight and pen line mark the open page */
+.header {
+  background: var(--bg);
+}
+.header-inner {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 14px;
+  padding-bottom: 6px;
+}
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+.nav a {
+  display: inline-block;
+  padding: 4px 12px 10px;
+  border-radius: 0;
+  font-size: 1.1rem;
+  color: var(--muted);
+  background: none;
+}
+.nav a:hover {
+  text-decoration: none;
+  color: var(--text);
+}
+.nav a.active-link {
+  font-weight: 700;
+  color: var(--head);
+  background:
+    url("./images/doodle/underline.svg") no-repeat center bottom / 100% 10px,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%238a452d%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20stroke-opacity%3D%27.15%27%20stroke-width%3D%2719%27%20d%3D%27M5%2019C35%2011%2062%2020%2098%2014S160%2017%20195%2010%27/%3E%3Cpath%20stroke-opacity%3D%27.13%27%20stroke-width%3D%2714%27%20d%3D%27M194%2024C160%2033%20132%2023%2098%2030S38%2027%206%2033%27/%3E%3Cpath%20stroke-opacity%3D%27.22%27%20stroke-width%3D%271.8%27%20d%3D%27M7%2036C50%2031%2096%2039%20140%2034s42-1%2055-3%27/%3E%3C/g%3E%3C/svg%3E") no-repeat center 5px / 100% calc(100% - 17px);
+}
+
+/* Profile drawing */
+.profile-circle {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.profile-circle .profile-pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+/* the small one on narrow screens keeps the same outline */
+.profile-circle.mini-profile-pic {
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  box-shadow: none;
+  width: 56px;
+  height: 56px;
+}
+
+/* Publication figures: shown whole, equal width, frame fitted to each figure */
+.rc-card {
+  align-items: center;
+  min-height: 0;
+  column-gap: 6px;
+  padding: 16px 0 34px;
+}
+.rc-image-wrap {
+  height: auto;
+  background: #ffffff;
+  border: 2px solid var(--brand);
+  border-radius: 18px 12px 20px 14px / 14px 20px 12px 18px;
+}
+.rc-image-wrap img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  padding: 8px;
+}
+@media (max-width: 980px) {
+  .rc-image-wrap {
+    height: auto;
+  }
+}
+
+/* sidebar photo, shown uncropped inside the circle */
+.profile-circle .profile-photo {
+  object-fit: cover;
 }

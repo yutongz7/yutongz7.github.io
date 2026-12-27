@@ -1,0 +1,209 @@
+/* Recent Updates: a hand-drawn timeline with a hover preview */
+.updates-head h2 {
+  margin-bottom: 12px;
+}
+
+.updates-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* one pen line running down past the dates */
+  background: url("../images/doodle/vertical.svg") repeat-y 82px 0 / 16px 240px;
+}
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  column-gap: 16px;
+  cursor: pointer;
+}
+/* hand-drawn dot sitting on the line */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 83px;
+  top: 16px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--head);
+  border-radius: 55% 45% 52% 48% / 48% 55% 45% 52%;
+  background: var(--bg);
+  transition: transform 0.2s, background-color 0.2s;
+}
+.timeline li.active::before {
+  background: var(--brand);
+  transform: scale(1.35);
+}
+
+.timeline-date {
+  align-self: start;
+  padding: 8px 14px 8px 0;
+  border: 0;
+  background: none;
+  text-align: right;
+  font-family: "Caveat", cursive;
+  font-size: 1.05rem;
+  color: var(--head);
+  cursor: pointer;
+}
+.timeline li.active .timeline-date {
+  font-weight: 700;
+}
+
+.timeline-text {
+  padding: 8px 0;
+  font-family: var(--font);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* Highlighter stroke with uneven, hand-drawn edges */
+.marker {
+  color: var(--text);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%238a452d%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20stroke-opacity%3D%27.15%27%20stroke-width%3D%2719%27%20d%3D%27M5%2019C35%2011%2062%2020%2098%2014S160%2017%20195%2010%27/%3E%3Cpath%20stroke-opacity%3D%27.13%27%20stroke-width%3D%2714%27%20d%3D%27M194%2024C160%2033%20132%2023%2098%2030S38%2027%206%2033%27/%3E%3Cpath%20stroke-opacity%3D%27.22%27%20stroke-width%3D%271.8%27%20d%3D%27M7%2036C50%2031%2096%2039%20140%2034s42-1%2055-3%27/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 1px 4px;
+  transition: background-size 0.3s;
+  /* drawn left to right each time the page loads */
+  animation: draw-on-load 0.9s ease-out 0.3s both;
+}
+.marker ~ .marker {
+  animation-delay: 1s;
+}
+.marker ~ .marker ~ .marker {
+  animation-delay: 1.7s;
+}
+/* keeping draw-on-load in the list stops it replaying after hover */
+.timeline li.active .marker {
+  animation:
+    draw-on-load 0.9s ease-out 0.3s both,
+    draw-marker 0.45s ease-out;
+}
+@keyframes draw-on-load {
+  from {
+    background-size: 0 100%;
+  }
+}
+@keyframes draw-marker {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+/* Preview */
+.preview-side {
+  display: none;
+}
+.preview-inline .preview-sheet {
+  margin-top: 10px;
+}
+.preview-sheet {
+  font-family: var(--font);
+  cursor: auto;
+}
+.preview-image {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.preview-kind {
+  font-family: var(--font);
+  font-size: 1.15rem;
+  color: var(--brand);
+}
+.preview-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.preview-source {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.preview-summary {
+  margin: 8px 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.preview-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (min-width: 1100px) {
+  .updates-body {
+    grid-template-columns: minmax(0, 1fr) 330px;
+  }
+  .preview-inline {
+    display: none;
+  }
+  .preview-side {
+    display: block;
+    padding-left: 20px;
+  }
+  .preview-sticky {
+    position: sticky;
+    top: 72px;
+    /* tall previews scroll instead of running off the screen */
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+    animation: slide-in 0.25s ease-out;
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline li {
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  .timeline {
+    background-position: 64px 0;
+  }
+  .timeline li::before {
+    left: 65px;
+  }
+  .timeline-date {
+    padding-right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-sticky,
+  .marker,
+  .timeline li.active .marker {
+    animation: none;
+  }
+}
+
+.preview-image.is-photo {
+  object-fit: cover;
+}
+
+/* two previews stacked, e.g. two news stories */
+.preview-stack {
+  display: grid;
+  gap: 20px;
+}
+.preview-stack .preview-image {
+  height: 120px;
+}

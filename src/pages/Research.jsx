@@ -1,23 +1,24 @@
 import React from "react";
 import {
-  FaSquareXTwitter,
-  FaFilePdf,
-  FaGithub,
-  FaVideo,
-  FaLink,
-} from "react-icons/fa6";
-import { SiHuggingface } from "react-icons/si";
-import { FaFileAlt, FaDatabase, FaPlayCircle } from "react-icons/fa";
+  PiFileTextBold,
+  PiDatabaseBold,
+  PiVideoCameraBold,
+  PiLinkBold,
+  PiNewspaperBold,
+  PiPlayCircleBold,
+  PiTrophyBold,
+  PiXLogoBold,
+  PiGithubLogoBold,
+} from "react-icons/pi";
 import ai_companionship from "../images/ai_companionship.png";
 import burst from "../images/burst.png";
 import commit from "../images/commit.png";
 import culturebank from "../images/culturebank.png";
-import ga2graph from "../images/ga2graph.png";
 import gui from "../images/gui.jpg";
-import metahkg from "../images/metahkg.png";
-import tgonline from "../images/tgonline.png";
 import hilite from "../images/hilite.png";
 import organize_then_vote from "../images/organize_then_vote.png";
+import living_with_ai from "../images/living_with_ai.png";
+import ai_deactivation from "../images/ai_deactivation.png";
 
 function HighlightAuthors({ authors, myName = "Yutong Zhang" }) {
   const parts = String(authors).split(/(\s*,\s*)/);
@@ -51,7 +52,8 @@ function ResearchCard({
   demo,
   links = {},
 }) {
-  const { paper, twitter, github, huggingface, video, website } = links;
+  const { paper, twitter, github, huggingface, video, website, press = [] } =
+    links;
 
   return (
     <article className="rc-card">
@@ -62,7 +64,11 @@ function ResearchCard({
       <div className="rc-body">
         <header className="rc-head">
           <h3 className="rc-title">{title}</h3>
-          {award && <span className="rc-award">{award}</span>}
+          {award && (
+            <span className="rc-award">
+              <PiTrophyBold className="icon" aria-hidden="true" /> {award}
+            </span>
+          )}
         </header>
 
         <p className="rc-authors">
@@ -84,7 +90,7 @@ function ResearchCard({
               rel="noopener noreferrer"
               title="View Paper"
             >
-              <FaFileAlt />
+              <PiFileTextBold />
               <span>Paper</span>
             </a>
           )}
@@ -96,7 +102,7 @@ function ResearchCard({
               rel="noopener noreferrer"
               title="Twitter thread"
             >
-              <FaSquareXTwitter />
+              <PiXLogoBold />
               <span>Thread</span>
             </a>
           )}
@@ -108,7 +114,7 @@ function ResearchCard({
               rel="noopener noreferrer"
               title="GitHub"
             >
-              <FaGithub />
+              <PiGithubLogoBold />
               <span>Code</span>
             </a>
           )}
@@ -120,7 +126,7 @@ function ResearchCard({
               rel="noopener noreferrer"
               title="Dataset on Hugging Face"
             >
-              <FaDatabase />
+              <PiDatabaseBold />
               <span>Data</span>
             </a>
           )}
@@ -132,7 +138,7 @@ function ResearchCard({
               rel="noopener noreferrer"
               title="Video"
             >
-              <FaVideo />
+              <PiVideoCameraBold />
               <span>Video</span>
             </a>
           )}
@@ -144,7 +150,7 @@ function ResearchCard({
               rel="noopener noreferrer"
               title="Live Demo"
             >
-              <FaPlayCircle />
+              <PiPlayCircleBold />
               <span>Demo</span>
             </a>
           )}
@@ -156,10 +162,23 @@ function ResearchCard({
               rel="noopener noreferrer"
               title="Project site"
             >
-              <FaLink />
+              <PiLinkBold />
               <span>Website</span>
             </a>
           )}
+          {press.map(({ outlet, url }) => (
+            <a
+              key={url}
+              className="rc-chip"
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Media coverage"
+            >
+              <PiNewspaperBold />
+              <span>{outlet}</span>
+            </a>
+          ))}
         </div>
       </div>
     </article>
@@ -170,19 +189,76 @@ export default function Research() {
   const items = [
     {
       title:
-        "The Rise of AI Companions: How Human-Chatbot Relationships Influence Well-Being",
+        "AI Deactivation Reduces Loneliness and Increases Social Interaction",
+      authors:
+        "Dora Zhao, Grace Wang, Yutong Zhang, Lujain Ibrahim, Robert E. Kraut, Diyi Yang",
+      venue: "Preprint",
+      year: "2026",
+      imageSrc: ai_deactivation,
+      links: {
+        paper: "https://arxiv.org/abs/2611.25263",
+        press: [
+          {
+            outlet: "The Jerusalem Post",
+            url: "https://www.jpost.com/science/ai-news/article-915733",
+          },
+        ],
+      },
+    },
+    {
+      title:
+        "Living with AI Companions: Sustained AI Companionship Predicts Lower Well-Being Through Lower Human Interaction",
+      authors:
+        "Yutong Zhang, Dora Zhao, Yixin Wang, Rebecca Anselmetti, Jeffrey T. Hancock, Robert Kraut, Diyi Yang",
+      venue: "Preprint",
+      year: "2026",
+      imageSrc: living_with_ai,
+      links: {
+        paper: "https://arxiv.org/abs/2609.07243",
+        twitter: "https://x.com/zhangyt0704/status/2098128796163756170",
+      },
+    },
+    {
+      title:
+        "Interaction with AI Companions and Psychological Well-being",
       authors:
         "Yutong Zhang, Dora Zhao, Jeffrey T Hancock, Robert Kraut, Diyi Yang",
-      venue: "Preprint",
-      year: "2025",
+      venue: "Nature Human Behaviour",
+      year: "2026",
       imageSrc: ai_companionship,
       links: {
-        paper: "https://arxiv.org/abs/2506.12605",
+        paper: "https://www.nature.com/articles/s41562-026-02516-2",
+        press: [
+          {
+            outlet: "CNBC",
+            url: "https://www.cnbc.com/make-it/2026/09/10/ai-companions-lower-wellbeing-associated.html",
+          },
+          {
+            outlet: "Stanford HAI",
+            url: "https://hai.stanford.edu/news/ai-companions-may-worsen-loneliness-for-vulnerable-users-stanford-study-finds",
+          },
+        ],
         twitter: "https://x.com/zhangyt0704/status/1935357314028220577",
         // github: "",
         // huggingface: "",
         // video: "",
         // website: "",
+      },
+    },
+    {
+      title: "Generative Interfaces for Language Models",
+      authors:
+        "Jiaqi Chen*, Yanzhe Zhang*, Yutong Zhang, Yijia Shao, Diyi Yang",
+      venue: "Findings of the Association for Computational Linguistics (ACL)",
+      year: "2026",
+      imageSrc: gui,
+      links: {
+        paper: "https://arxiv.org/abs/2508.19227",
+        twitter: "https://x.com/StevenyzZhang/status/1960738887741120608",
+        website: "https://salt-nlp.github.io/generative_interfaces/",
+        github: "https://github.com/SALT-NLP/GenUI",
+        huggingface: "https://huggingface.co/datasets/SALT-NLP/GenUI",
+        demo: "https://salt-nlp.github.io/generative_interfaces/dataviewer/data_viewer.html",
       },
     },
     {
@@ -197,22 +273,6 @@ export default function Research() {
       links: {
         paper: "https://dl.acm.org/doi/10.1145/3757563",
         twitter: "https://x.com/zhangyt0704/status/1965095885429457386",
-      },
-    },
-    {
-      title: "Generative Interfaces for Language Models",
-      authors:
-        "Jiaqi Chen*, Yanzhe Zhang*, Yutong Zhang, Yijia Shao, Diyi Yang",
-      venue: "Preprint",
-      year: "2025",
-      imageSrc: gui,
-      links: {
-        paper: "https://arxiv.org/abs/2508.19227",
-        twitter: "https://x.com/StevenyzZhang/status/1960738887741120608",
-        website: "https://salt-nlp.github.io/generative_interfaces/",
-        github: "https://github.com/SALT-NLP/GenUI",
-        huggingface: "https://huggingface.co/datasets/SALT-NLP/GenUI",
-        demo: "https://salt-nlp.github.io/generative_interfaces/dataviewer/data_viewer.html",
       },
     },
     {
@@ -234,7 +294,7 @@ export default function Research() {
       venue:
         "ACM SIGCHI Conference on Computer-Supported Cooperative Work & Social Computing (CSCW)",
       year: "2024",
-      award: "🏆 Best Paper Honorable Mention (top 3%)",
+      award: "Best Paper Honorable Mention (top 3%)",
       imageSrc: commit,
       links: {
         paper: "https://dl.acm.org/doi/10.1145/3687027",
@@ -265,48 +325,10 @@ export default function Research() {
       venue:
         "IEEE International Conference on Big Data (Undergraduate Symposium)",
       year: "2024",
-      award: "🏆 Best Paper Runner-Up",
+      award: "Best Paper Runner-Up",
       imageSrc: hilite,
       links: {
         paper: "https://ieeexplore.ieee.org/abstract/document/10825916/",
-      },
-    },
-    {
-      title:
-        "GA2Graph: A Data-Driven Approach to Visualizing and Analyzing Collaborative Learning",
-      authors:
-        "Abdussalam Alawini, Isa Hajara-Yasmin, Jiabao Xu, Yutong Zhang, Zhijun Zhao",
-      venue: "The IEEE Frontiers in Education Conference (FIE)",
-      year: "2024",
-      imageSrc: ga2graph,
-      links: {
-        paper: "https://ieeexplore.ieee.org/abstract/document/10892840",
-      },
-    },
-    {
-      title:
-        "MetaHKG: Meta Hyperbolic Learning for Few-shot Temporal Reasoning",
-      authors:
-        "Ruijie Wang, Yutong Zhang, Jinyang Li, Shengzhong Liu, Dachun Sun, Tianchen Wang, Tianshi Wang, Yizhuo Chen, Denizhan Kara, Tarek Abdelzaher",
-      venue:
-        "International Conference on Research and Development in Information Retrieval (SIGIR)",
-      year: "2024",
-      imageSrc: metahkg,
-      links: {
-        paper: "https://dl.acm.org/doi/10.1145/3626772.3657711",
-      },
-    },
-    {
-      title:
-        "TGOnline: Enhancing Temporal Graph Learning with Adaptive Online Meta-Learning",
-      authors:
-        "Ruijie Wang, Jingyuan Huang, Yutong Zhang, Jinyang Li, Yufeng Wang, Wanyu Zhao, Shengzhong Liu, Charith Mendis, Tarek Abdelzaher",
-      venue:
-        "International Conference on Research and Development in Information Retrieval (SIGIR)",
-      year: "2024",
-      imageSrc: tgonline,
-      links: {
-        paper: "https://dl.acm.org/doi/10.1145/3626772.3657791",
       },
     },
     // {
@@ -325,7 +347,18 @@ export default function Research() {
 
   return (
     <section className="rc-wrap">
-      <h1 className="rc-page-title">Publications</h1>
+      <h1 className="rc-page-title">Selected Publications</h1>
+      <p className="rc-page-subtitle">
+        See{" "}
+        <a
+          href="https://scholar.google.com/citations?user=z-icHtMAAAAJ&hl=en"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Scholar
+        </a>{" "}
+        for full list of publications.
+      </p>
       <div className="rc-list">
         {items.map((item, idx) => (
           <ResearchCard key={idx} {...item} />

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import {
   BrowserRouter as Router,
   Route,
@@ -6,21 +6,26 @@ import {
   NavLink,
 } from "react-router-dom";
 import "./App.css";
-// import profileImage from "./images/IMG_9101.jpg";
-import profileImage from "./images/IMG_9767.JPG";
+import profilePhoto from "./images/profile.jpg";
 import Research from "./pages/Research";
+import Updates from "./components/Updates";
 import {
-  FaSquareXTwitter,
-  FaBluesky,
-  FaGithub,
-  FaLinkedin,
-  FaLocationDot,
-  FaEnvelope,
-  FaBars,
-} from "react-icons/fa6";
-import { SiGooglescholar } from "react-icons/si";
+  PiHandWavingBold,
+  PiMagnifyingGlassBold,
+  PiSparkleBold,
+  PiMapPinBold,
+  PiEnvelopeSimpleBold,
+  PiXLogoBold,
+  PiButterflyBold,
+  PiGraduationCapBold,
+  PiGithubLogoBold,
+  PiLinkedinLogoBold,
+} from "react-icons/pi";
 
+// The visitor tracker has to load on every visit to count it, so it stays
+// mounted but off-screen. Open the site with ?showmap to see the map.
 function VisitorsMap() {
+  const showMap = new URLSearchParams(window.location.search).has("showmap");
   const containerRef = useRef(null);
   const innerRef = useRef(null);
   const resizeObserverRef = useRef(null);
@@ -125,17 +130,18 @@ function VisitorsMap() {
   }, []);
 
   return (
-    <div className="card" aria-label="Visitors map">
+    <div
+      className={showMap ? "card" : "visitors-map-hidden"}
+      aria-label="Visitors map"
+      aria-hidden={!showMap}
+      inert={!showMap}
+    >
       <div ref={containerRef} className="visitors-map" />
     </div>
   );
 }
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
-
   return (
     <Router>
       <a className="skip-link" href="#main">
@@ -146,22 +152,8 @@ function App() {
         {/* Header */}
         <header className="header" role="banner">
           <div className="header-inner">
-            <NavLink to="/" className="brand" onClick={closeMenu}>
-              <span className="brand-initial">YZ</span>
-              <span className="brand-text">Yutong Zhang</span>
-            </NavLink>
-
-            <button
-              className="nav-toggle"
-              aria-label="Toggle navigation menu"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((v) => !v)}
-            >
-              <FaBars className="menu-icon" />
-            </button>
-
-            <nav className={`nav ${menuOpen ? "open" : ""}`} aria-label="Main">
-              <ul onClick={closeMenu}>
+            <nav className="nav" aria-label="Main">
+              <ul>
                 <li>
                   <NavLink
                     to="/"
@@ -192,18 +184,21 @@ function App() {
         <main id="main" className="container" role="main">
           {/* Sidebar */}
           <aside className="sidebar" aria-label="Author summary and contacts">
-            <img
-              src={profileImage}
-              alt="Portrait of Yutong Zhang"
-              className="profile-pic"
-              loading="lazy"
-            />
+            <div className="profile-frame">
+              <div className="profile-circle">
+                <img
+                  src={profilePhoto}
+                  alt="Yutong Zhang"
+                  className="profile-pic profile-photo"
+                />
+              </div>
+            </div>
             <h1 className="name">Yutong Zhang</h1>
 
             <ul className="info-list" aria-label="Contact information">
               <li>
                 <span className="info" role="text">
-                  <FaLocationDot aria-hidden="true" />
+                  <PiMapPinBold aria-hidden="true" />
                   <span>Palo Alto, CA</span>
                 </span>
               </li>
@@ -214,7 +209,7 @@ function App() {
                   aria-label="Email Yutong Zhang"
                   title="Email"
                 >
-                  <FaEnvelope />
+                  <PiEnvelopeSimpleBold />
                   <span>yutongz7@stanford.edu</span>
                 </a>
               </li>
@@ -229,7 +224,7 @@ function App() {
                 aria-label="Twitter / X"
                 title="Twitter / X"
               >
-                <FaSquareXTwitter />
+                <PiXLogoBold />
                 <span>Twitter</span>
               </a>
 
@@ -241,7 +236,7 @@ function App() {
                 aria-label="Bluesky"
                 title="Bluesky"
               >
-                <FaBluesky />
+                <PiButterflyBold />
                 <span>Bluesky</span>
               </a>
 
@@ -253,7 +248,7 @@ function App() {
                 aria-label="Google Scholar"
                 title="Google Scholar"
               >
-                <SiGooglescholar />
+                <PiGraduationCapBold />
                 <span>Google Scholar</span>
               </a>
 
@@ -265,7 +260,7 @@ function App() {
                 aria-label="GitHub"
                 title="GitHub"
               >
-                <FaGithub />
+                <PiGithubLogoBold />
                 <span>GitHub</span>
               </a>
 
@@ -277,18 +272,19 @@ function App() {
                 aria-label="LinkedIn"
                 title="LinkedIn"
               >
-                <FaLinkedin />
+                <PiLinkedinLogoBold />
                 <span>LinkedIn</span>
               </a>
             </div>
           </aside>
           <div className="mini-profile" aria-label="Compact author info">
-            <img
-              src={profileImage}
-              alt="Portrait of Yutong Zhang"
-              className="mini-profile-pic"
-              loading="lazy"
-            />
+            <div className="profile-circle mini-profile-pic">
+              <img
+                src={profilePhoto}
+                alt="Yutong Zhang"
+                className="profile-pic profile-photo"
+              />
+            </div>
             <div className="mini-profile-text">
               <div className="mini-name">Yutong Zhang</div>
               <a
@@ -309,11 +305,18 @@ function App() {
               element={
                 <section className="main-content">
                   <div className="card">
-                    <h2>👋 Hello there!</h2>
+                    <h2>
+                      <PiHandWavingBold className="icon" aria-hidden="true" />{" "}
+                      Hello there!
+                    </h2>
                     <p>
-                      I recently completed my M.S. in Computer Science with
-                      Distinction in Research at Stanford University, where I
-                      was fortunate to be advised by Professors{" "}
+                      I'm a{" "}
+                      <span className="marker">
+                        first-year Ph.D. student in Computer Science at Stanford
+                        University
+                      </span>
+                      , where I also received my M.S. in Computer Science with
+                      Distinction in Research, working with Professors{" "}
                       <a
                         href="https://hci.stanford.edu/msb/"
                         target="_blank"
@@ -338,15 +341,16 @@ function App() {
                         Jeff Hancock
                       </a>
                       . Previously, I earned my B.S. in Computer Science from
-                      UIUC (“Go Illini!!”), where I worked with Professors{" "}
+                      the University of Illinois Urbana-Champaign (Go Illini!),
+                      where I was fortunate to work with Professors{" "}
                       <a
                         href="https://cs.illinois.edu/about/people/faculty/kkarahal"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         Karrie Karahalios
-                      </a>
-                      ,{" "}
+                      </a>{" "}
+                      and{" "}
                       <a
                         href="https://cs.illinois.edu/about/people/faculty/hs1"
                         target="_blank"
@@ -354,182 +358,34 @@ function App() {
                       >
                         Hari Sundaram
                       </a>
-                      ,{" "}
-                      <a
-                        href="https://cs.illinois.edu/about/people/faculty/zaher"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Tarek Abdelzaher
-                      </a>
-                      , and{" "}
-                      <a
-                        href="https://cs.illinois.edu/about/people/faculty/alawini"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Abdussalam Alawini
-                      </a>
                       .
                     </p>
                   </div>
 
                   <div className="card">
-                    <h2>🔖 Research Interests</h2>
+                    <h2>
+                      <PiMagnifyingGlassBold
+                        className="icon"
+                        aria-hidden="true"
+                      />{" "}
+                      Research Interests
+                    </h2>
                     <p>
-                      My research areas fall broadly within human-computer
-                      interaction (HCI) and social computing. I am interested in
-                      how technologies shape social relationships and digital
-                      well-being. My work explores social computing and human-AI
-                      interaction, with the goal of designing technologies that
-                      promote healthier, more meaningful, and more responsible
-                      online experiences.
+                      My research interests fall broadly within{" "}
+                      <span className="marker">
+                        human-computer interaction (HCI)
+                      </span>{" "}
+                      and <span className="marker">social computing</span>. I study
+                      how digital technologies shape people's social
+                      relationships and psychological well-being, with the goal
+                      of designing systems that promote healthier, more
+                      meaningful, and more responsible online experiences.
                     </p>
                   </div>
 
-                  <div className="card">
-                    <h2>🌟 Recent Updates</h2>
-                    <ul className="updates">
-                      <li>
-                        <span className="update-date">10/2025</span> Joining
-                        CSCW 2025 to present{" "}
-                        <a
-                          href="https://dl.acm.org/doi/10.1145/3757563"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Burst
-                        </a>
-                        .
-                      </li>
-                      <li>
-                        <span className="update-date">08/2025</span>{" "}
-                        <a
-                          href="https://dl.acm.org/doi/10.1145/3757563"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Burst: Collaborative Curation in Connected Social
-                          Media Communities
-                        </a>{" "}
-                        accepted for CSCW 2025.
-                      </li>
-                      <li>
-                        <span className="update-date">08/2025</span>{" "}
-                        <a
-                          href="https://arxiv.org/abs/2508.19227"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Generative Interfaces for Language Models
-                        </a>
-                        .
-                      </li>
-                      <li>
-                        <span className="update-date">06/2025</span>{" "}
-                        <a
-                          href="https://arxiv.org/abs/2506.12605"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          The Rise of AI Companions: How Human-Chatbot
-                          Relationships Influence Well-Being
-                        </a>
-                        .
-                      </li>
-                      <li>
-                        <span className="update-date">04/2025</span>{" "}
-                        <a
-                          href="https://dl.acm.org/doi/full/10.1145/3706598.3714193"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Organize, Then Vote: Exploring Cognitive Load in
-                          Quadratic Survey Interfaces
-                        </a>{" "}
-                        accepted for CHI 2025.
-                      </li>
-
-                      <li>
-                        <span className="update-date">11/2024</span> Our{" "}
-                        <a
-                          href="https://dl.acm.org/doi/10.1145/3687027"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Commit
-                        </a>{" "}
-                        paper received a{" "}
-                        <a
-                          href="https://cscw.acm.org/2024/index.php/awards/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="highlight"
-                        >
-                          🏆 Best Paper Honorable Mention
-                        </a>{" "}
-                        at CSCW 2024!
-                      </li>
-                      <li>
-                        <span className="update-date">09/2024</span> Paper{" "}
-                        <a
-                          href="https://aclanthology.org/2024.findings-emnlp.288/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          CultureBank
-                        </a>{" "}
-                        accepted to EMNLP Findings 2024.
-                      </li>
-                      {/* <li>
-                        <span className="update-date">05/2024</span> Paper{" "}
-                        <a
-                          href="https://dl.acm.org/doi/10.1145/3687027"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Commit
-                        </a>{" "}
-                        accepted to CSCW 2024.
-                      </li>
-                      <li>
-                        <span className="update-date">07/2024</span>{" "}
-                        Volunteering at SIGIR 2024 with NSF Travel Grant—see you
-                        there!
-                      </li>
-                      <li>
-                        <span className="update-date">03/2024</span>{" "}
-                        <a
-                          href="https://dl.acm.org/doi/10.1145/3626772.3657711"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          MetaHKG
-                        </a>{" "}
-                        and{" "}
-                        <a
-                          href="https://dl.acm.org/doi/10.1145/3626772.3657791"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          TGOnline
-                        </a>{" "}
-                        accepted to SIGIR 2024.
-                      </li>
-                      <li>
-                        <span className="update-date">03/2023</span> Received
-                        the{" "}
-                        <a
-                          href="https://siebelschool.illinois.edu/about/awards/undergraduate-scholarships-awards/cw-gear-outstanding-undergraduate-student"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          C.W. Gear Outstanding Undergraduate Student Award
-                        </a>
-                        .
-                      </li> */}
-                    </ul>
-                  </div>
+                  <Updates
+                    icon={<PiSparkleBold className="icon" aria-hidden="true" />}
+                  />
 
                   <VisitorsMap />
                 </section>
@@ -543,7 +399,7 @@ function App() {
         <footer className="footer" role="contentinfo">
           <p className="footer-text">
             © {new Date().getFullYear()} Yutong Zhang{" "}
-            <span className="divider">·</span> Last Updated: Nov 2025
+            <span className="divider">·</span> Last Updated: Dec 2026
           </p>
         </footer>
       </div>
