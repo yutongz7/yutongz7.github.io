@@ -19,6 +19,7 @@ import hilite from "../images/hilite.png";
 import organize_then_vote from "../images/organize_then_vote.png";
 import living_with_ai from "../images/living_with_ai.png";
 import ai_deactivation from "../images/ai_deactivation.png";
+import companion_report from "../images/report_figure.png";
 
 function HighlightAuthors({ authors, myName = "Yutong Zhang" }) {
   const parts = String(authors).split(/(\s*,\s*)/);
@@ -197,6 +198,7 @@ export default function Research() {
       imageSrc: ai_deactivation,
       links: {
         paper: "https://arxiv.org/abs/2611.25263",
+        twitter: "https://x.com/zhangyt0704/status/2124942721488195804",
         press: [
           {
             outlet: "The Jerusalem Post",
@@ -216,6 +218,19 @@ export default function Research() {
       links: {
         paper: "https://arxiv.org/abs/2609.07243",
         twitter: "https://x.com/zhangyt0704/status/2098128796163756170",
+      },
+    },
+    {
+      title:
+        "AI Companions: Emerging Evidence, Open Questions, and Paths Toward Responsible Design",
+      authors:
+        "Yutong Zhang, Dora Zhao, Nestor Maslej, Matthew R. DeVerna, Ruopeng An, Nathan Berl, Eisha Buch, Nathanael J. Fast, Dylan Hadfield-Menell, Jodi Halpern, Karen Jusko, Pat Kilby, Sunnie S. Y. Kim, Sunny Liu, Kim Malfacini, Ryan K. McBain, Sanyam Mehra, Jared Moore, Desmond C. Ong, Pat Pataranutaporn, Roma Patel, Lonnie Shumsky, Ranjit Singh, Maxwelle Sokol, Cori Stott, Jina Suh, Lisa Titus, Ryn Linthicum, Evan Frondorf, Robert E. Kraut, Diyi Yang, Jeffrey T. Hancock",
+      venue: "Report, Stanford Tech Impact and Policy Center",
+      year: "2026",
+      imageSrc: companion_report,
+      links: {
+        paper:
+          "https://fsi9-prod.s3.us-west-1.amazonaws.com/s3fs-public/2026-09/091626_tip-aicompanions-web_0.pdf",
       },
     },
     {
